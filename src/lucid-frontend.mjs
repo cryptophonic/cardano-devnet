@@ -68,13 +68,13 @@ export class LucidProviderFrontend {
       //console.log(JSON.stringify(obj, null, 2))
       return obj
     } else {
-      const credentialBech32 = addressOrCredential.type === "Key"
+      const credentialBech32NotAKey = addressOrCredential.type === "Key"
         ? C.Ed25519KeyHash.from_hex(addressOrCredential.hash).to_bech32("addr_test") :
         C.ScriptHash.from_hex(addressOrCredential.hash).to_bech32("addr_test")
       const obj = await this.query({
         method: "getUtxos",
         params: {
-          credential: credentialBech32
+          credential: credentialBech32NotAKey
         }
       })
       //console.log(JSON.stringify(obj, null, 2))
@@ -94,13 +94,13 @@ export class LucidProviderFrontend {
       //console.log(JSON.stringify(obj, null, 2))
       return obj
     } else {
-      const credentialBech32 = addressOrCredential.type === "Key"
+      const credentialBech32NotAKey = addressOrCredential.type === "Key"
         ? C.Ed25519KeyHash.from_hex(addressOrCredential.hash).to_bech32("addr_test") :
         C.ScriptHash.from_hex(addressOrCredential.hash).to_bech32("addr_test")
       const obj = await this.query({
         method: "getUtxosWithUnit",
         params: {
-          credential: credentialBech32,
+          credential: credentialBech32NotAKey,
           unit: unit
         }
       })
